@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /*
- * Cost-terminology guard (showcase mirror) — enforces the same rule as the
- * plugin repo's .claude/rules/cost-terminology.md, for this repo's buyer-facing
- * Markdown (README, ARCHITECTURE, ROADMAP, …) and the OTA JSON payloads.
+ * Cost-terminology guard (showcase mirror) — enforces the product's cost
+ * vocabulary for this repo's buyer-facing Markdown (README, ARCHITECTURE, …) and
+ * the OTA JSON payloads.
  *
  * The dollar modelBridge shows is never fal.ai's invoice — only the usage fal.ai
  * reports x modelBridge's rate, or modelBridge's own formula. So
  * "Billed"/"actual cost"/"real cost"/"actual charge(s)"/"actually billed"/
  * "you were charged"/"billing history" are forbidden in this repo's marketing
- * copy, until a real per-request fal dollar exists (verify_billing endpoint).
+ * copy, until a real per-request fal dollar exists.
  *
  * Use the vocabulary the plugin and docs use:
  *   Metered (fal usage x our rate) / Calculated (our formula) / Estimated (pre-run) /
@@ -28,7 +28,7 @@
  * copy of the list until 2026-09-02, and it had drifted on letter case.
  *
  * Run: node scripts/check-cost-terminology.js   (also wired in CI — see
- * .github/workflows/cost-terminology.yml — and in .githooks/pre-commit)
+ * .github/workflows/cost-terminology.yml)
  */
 'use strict';
 var fs = require('fs');

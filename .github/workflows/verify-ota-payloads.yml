@@ -1,17 +1,11 @@
 name: Verify OTA payloads
 
-# THIS IS THE PUBLISH PATH. The plugin repo's pre-commit hook checks the
-# authoring copies; this checks what is actually SERVED, which is where an
-# unpinned payload reaches installed panels.
+# This checks what is actually served to installed panels: every payload the
+# manifest declares must be published and must match its sha256 pin.
 #
-# The fetchers fail CLOSED: a payload whose sha256 does not match the manifest
-# is rejected and the bundled default serves instead — silently. So drift here
-# does not break loudly, it quietly disables a money or gating channel while
-# every surface keeps reporting success.
-#
-# Found the day this was written: two declared payloads were inert in production with
-# no signal at all — one never published, one permanently rejected against its pin.
-# Neither failed loudly. This workflow is that signal.
+# The fetchers fail closed: a payload whose sha256 does not match the manifest
+# is rejected and the bundled default is used instead. This workflow makes any
+# such mismatch visible before it is published.
 
 on:
   push:
@@ -43,8 +37,7 @@ jobs:
 
           fail = False
           # Derived from the manifest, never hardcoded: a payload added tomorrow
-          # is covered from the moment it is declared. The predecessor of this
-          # check looped over a hardcoded two of five.
+          # is covered from the moment it is declared.
           for key, spec in files.items():
               fname = spec.get('url', '').rsplit('/', 1)[-1]
               pin = spec.get('sha256')

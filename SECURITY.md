@@ -1,9 +1,9 @@
-# Security and tamper resistance
+# Security
 
 modelBridge ships as a Premiere Pro panel that runs on the customer's own machine,
 alongside a local backend process and a hosted entitlement service. This document
-describes how that surface is defended, what the threat model deliberately excludes,
-and how security work is verified.
+describes how that surface is defended, what it deliberately does not claim, and how
+security work is verified.
 
 It describes behaviour. Exact endpoints, header names and formats are left out.
 Statements about the plugin were last checked against the source the 1.0.0 installer
@@ -12,42 +12,27 @@ design statements.
 
 ---
 
-## Threat model
-
-The panel is JavaScript on a customer's disk. It can be read, edited and replayed by
-anyone who owns the machine. Any security claim that depends on that code being
-unreadable would be false, so none is made here.
-
-The design target is therefore not impossibility. It is three properties:
+## Design principles
 
 1. **The server is the authority for entitlement state.** Entitlement is issued by
    the hosted service. It cannot be minted, extended or transferred by the client.
-2. **Circumvention costs ongoing effort.** A bypass must be repeated by each person
-   who wants one, and repeated again after each release — it cannot be performed once
-   and distributed as a durable artifact.
-3. **Nothing is open by accident.** Every route of the local backend is behind the
-   caller check described below, except two status checks.
-
-Property 3 is the one that gets audited. Properties 1 and 2 are design constraints.
+2. **Nothing is open by accident.** The local backend answers the panel and nothing
+   else, and that boundary is audited.
+3. **Unknown is not the same as invalid.** A failed check is never treated as proof
+   that something is wrong with the customer.
 
 ---
 
 ## Entitlement integrity
 
-Licence state is issued and signed by the licence service. The local backend checks
-that signature, and that the licence belongs to this computer, before each request
-that starts paid work. One check covers every route that can spend on the customer's
-provider key, and a pre-commit guard fails if such a route is added without it. What
-that means for a customer:
+Licence state is issued and signed by the licence service, and paid work starts only
+with a valid licence for this computer. What that means for a customer:
 
 - **A licence covers two computers, one of them active at a time.**
 - **Offline is tolerated for 14 days.** A panel that cannot reach the licence service
   keeps working for 14 days since its last successful check before it stops starting
   paid work, and it never responds to an unreachable service by asking for the licence
-  key again. Generation itself needs the internet, so this window only matters to
-  someone who can reach fal.ai but not us. Elapsed time is cross-checked against the
-  time the provider's responses carry, so setting the clock back does not extend the
-  window.
+  key again. Setting the computer's clock back does not extend the window.
 - **Revocation is an operator action, not a release.** A refunded or revoked licence
   stops working on the next contact with the service, without shipping a new build to
   anyone.
@@ -66,12 +51,11 @@ Two different unknowns are treated differently, deliberately:
 - **Unknown identity does not accuse the customer.** A network failure, an
   unreachable service, or an unreadable local value resolves to *indeterminate*, not
   to *invalid*. A paying customer with a bad connection is not told their key is
-  invalid and is not asked to buy again; paid work stops only after 14 days without a
-  successful check. Only a positively established rejection produces a rejection
-  message.
+  invalid and is not asked to buy again. Only a positively established rejection
+  produces a rejection message.
 
-This distinction is enforced through shared resolvers rather than repeated per
-screen, so two surfaces cannot disagree about the same customer.
+The same answer is used across the whole panel, so two screens cannot disagree about
+the same customer.
 
 ---
 
@@ -79,32 +63,21 @@ screen, so two surfaces cannot disagree about the same customer.
 
 The panel is supported by a local backend process on the customer's machine.
 
-- **Loopback only.** It binds the loopback interface and is not reachable from the
+- **Loopback only.** It listens on the computer itself and is not reachable from the
   network.
-- **Exact host.** A request whose host value is not the backend's own loopback address
-  and port is refused, which blocks DNS rebinding from a browser.
-- **Caller check on every route except two read-only status checks.** A request is
-  accepted only if it carries the panel's own origin, or carries no browser origin and
-  a private caller token kept on the machine. A request with any web origin is refused.
-  The check runs before a request body is parsed and covers the Agent Mode routes too.
-  This stops a web page open in a browser from driving the local process. It does not
-  stop another program already running under the same user account, which is outside
-  what a local process can defend against.
-- **The caller token** is random, readable only by the user's account, compared in
-  constant time and never forwarded to any other destination.
-- **Cross-origin responses are never wildcarded.** Only the panel's origin can read a
-  response.
-- **File writes.** Caller-supplied output names are reduced to a bare filename before a
-  write, and exports go to a fixed folder. Saving a result into a project uses the
-  project folder the panel passes in.
-- **Outbound fetches on the editor's behalf.** A link the agent is asked to fetch must
-  resolve to public addresses, and every redirect is checked the same way. Loopback,
-  private-network and cloud-metadata addresses are refused, and an address that cannot
-  be classified is treated as private.
-- **Smaller hardening.** External tools are started without a shell. Logs reduce media
-  and result links to their origin. Error responses strip file paths and tool output.
-  Feed HTML is sanitised before the panel shows it. Development routes answer "not
-  found" in a shipped build. The backend ends when the panel that started it is gone.
+- **The panel only.** Requests from web pages are refused, including DNS-rebinding
+  attempts, so a page open in a browser cannot drive the local process. Responses can
+  be read only by the panel.
+- **File writes stay where they belong.** Output names are reduced to a bare filename,
+  exports go to a fixed folder, and results saved into a project go to that project's
+  folder.
+- **Fetches on the editor's behalf stay on the public internet.** A link the agent is
+  asked to fetch must resolve to public addresses, including after redirects. Local,
+  private-network and cloud-metadata addresses are refused.
+- **Smaller hardening.** External tools are started without a shell. Logs and error
+  responses leave out file paths, media links and tool output. Feed content is
+  sanitised before the panel shows it. Development features are off in a shipped
+  build. The backend ends when the panel that started it is gone.
 
 ---
 
@@ -117,9 +90,8 @@ The panel is supported by a local backend process on the customer's machine.
   local storage. The file is written with owner-only permissions through an atomic
   replace, and an older, looser file is tightened at every start. The API keys are not
   held in the system keychain in 1.0.0. Anyone with access to the user account can read the keys.
-- **The fal.ai key is sent only to fal.ai.** It is attached to requests for a fixed
-  list of fal.ai hosts over HTTPS, and the source a schema is read from can be
-  repointed only to those hosts.
+- **The fal.ai key is sent only to fal.ai.** It is attached only to requests for
+  fal.ai's own hosts, over HTTPS.
 
 ---
 
@@ -156,9 +128,7 @@ The panel is supported by a local backend process on the customer's machine.
   renamed-model lists and pricing supplements are fetched from this repository. Each is
   checked against a SHA-256 value pinned in the manifest before use. A mismatch, a
   missing pin or unavailable hashing rejects the payload and keeps the last verified
-  copy or the one bundled in the extension. The pin is published in the same repository
-  as the payload, so it protects against corruption and a mismatched publish, not
-  against someone who can write to this repository.
+  copy or the one bundled in the extension.
 - **Supported version:** the latest release. Requirements: Premiere Pro 23.0 or later,
   macOS 12 or later.
 
@@ -166,50 +136,20 @@ The panel is supported by a local backend process on the customer's machine.
 
 ## How this is verified
 
-Security work in this project follows the same evidence rules as the rest of the
-codebase:
-
-- **Findings come from read-only audits with dated reports.** Each audit enumerates
-  what was examined, what held, and what did not. Reports are retained rather than
-  replaced, so a claim can be traced to the pass that established it.
-
-- **A fix is not accepted until a test fails without it.** Regression tests for
-  security fixes are written and run *red against unmodified code* before the fix
-  lands, then shown to turn green. A test that passes both before and after proves
-  nothing and is treated as a defect in the test.
-
-- **Public claims are audited against code.** The statements in this document are
-  checked against the implementation, most recently for 1.0.0, and the ones that
-  outran it were corrected here rather than defended. Documentation drift is treated
-  as a defect class with its own audits.
-
-- **Findings are triaged, not silently closed.** Everything an audit surfaces is
-  either fixed, or recorded with an explicit priority and a stated cost of deferral.
+- **Findings come from dated audits.** Each audit records what was examined, what held
+  and what did not, so a claim can be traced to the pass that established it.
+- **A fix ships with a test that fails without it.**
+- **Public claims are checked against the code**, most recently for 1.0.0, and the ones
+  that outran it were corrected here rather than defended.
 
 ---
 
-## What is accepted, and why
+## Stated limits
 
-- **The panel layer is inspectable and modifiable by the machine's owner.** A
-  technically capable user can alter their own installation. This is inherent to the
-  extension format and is not presented as solved. The consequence is bounded: it must
-  be redone against each release, and it grants nothing to anyone else.
-
-- **Run-time enforcement is a client-side gate.** Generation runs directly from the
-  customer's machine to their model provider under their own key, so no server of ours
-  sits in that path to enforce it. The gate refuses to start paid work when
-  entitlement cannot be established. This is a documented limit, not an oversight.
-
-- **A bypass costs modelBridge no compute.** Because customers supply their own
-  provider keys, a circumvented installation consumes none of modelBridge's compute.
-  The exposure is subscription revenue from a single machine, not cost.
-
-- **The panel is not sandboxed.** A CEP panel runs with Node enabled and has the
-  access of the user's account. No claim of sandboxing is made.
-
-- **What is defended against is scale.** The properties above exist to ensure that no
-  single act — a copied file or a shared key — can be turned into
-  unlimited access for others. That is the boundary that is actually enforced.
+- **The panel is not sandboxed.** A CEP panel runs with the access of the user's
+  account. No claim of sandboxing is made.
+- **Other programs on the same account are out of scope.** Like any local process, the
+  backend cannot defend against software already running under the same user account.
 
 ---
 

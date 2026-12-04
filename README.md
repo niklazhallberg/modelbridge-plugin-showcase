@@ -14,7 +14,7 @@ Pick a model, see the result in Premiere's Source Monitor, press Import. It land
 [Documentation ↗](https://docs.modelbridge.app) · [Live catalog ↗](https://docs.modelbridge.app/models/available-models/) · [Getting started](#getting-started) · [Pricing](#pricing) · [For engineers](#about-this-repository)
 
 Product documentation for editors lives at [docs.modelbridge.app ↗](https://docs.modelbridge.app): 91 pages (2026-11-24) covering installation, every feature, the live model catalog, pricing and legal.
-Evaluating the integration? Start with [What it adds to the platforms it connects](#what-it-adds-to-the-platforms-it-connects), then the [reading order](#a-reading-order-for-the-integration).
+Evaluating the integration? Start with [Built on fal.ai, paid on your own account](#built-on-falai-paid-on-your-own-account), then the [reading order](#a-reading-order-for-the-integration).
 
 <p align="center">
   <img src="assets/modelbridge-premiere-panel.webp" alt="modelBridge inside Adobe Premiere Pro: the Generate tab docked beside the Program monitor, listing new fal.ai models with one-click Add above the installed model and its prompt field" width="100%">
@@ -73,17 +73,17 @@ modelBridge is the link between them, and it is deliberately independent of eith
 - **Time back.** No browser tab, no download folder, no re-import. A generated clip replaces its source on the same track and timecode, fitted to the frame.
 - **One clear next step.** New models arrive with one-click Add, task filters narrow about 1,200 models to the ones that fit the job, and the agent explains any model in plain language.
 - **Ahead without chasing the news.** A model released on fal.ai is usually in the panel within hours, with its controls already built. modelBridge follows the launches so you don't have to.
-- **Cost estimates that learn from your own runs.** No one can quote the exact price of a generation before it runs, so modelBridge shows an estimate and says how sure it is. After each run it records what fal.ai reported for those exact settings. After a few runs at the same configuration, the estimate comes from your own history instead of a published rate, so the more you use a model, the closer the figure gets to what you typically pay for it. Mistakes are learned the same way: a limit fal.ai has explained once is remembered and caught before it can cost you again. [How estimates work ↗](https://docs.modelbridge.app/models/costs/)
+- **Cost estimates that learn from your own runs.** No one can quote the exact price of a generation before it runs, so modelBridge shows an estimate and says how sure it is. The more you use a model, the closer the figure gets to what you typically pay for it. Mistakes are learned too: a limit fal.ai has rejected once is caught before it can cost you again. [How estimates work ↗](https://docs.modelbridge.app/models/costs/)
 
 ---
 
-## What it adds to the platforms it connects
+## Built on fal.ai, paid on your own account
 
-- **New fal.ai models reach editors usually within hours, with working controls.** The catalog is synced several times a day, and each model's sliders, dropdowns and media inputs are built from its own OpenAPI schema, so a launch needs no plugin release.
-- **Usage goes straight onto the editor's own fal.ai account.** Editors bring their own key and pay fal.ai's published rates. modelBridge adds no markup, no credits and no revenue share, and never holds the key on its servers.
-- **Spend is estimated before a run and measured after it.** An estimate is shown where one can be made, with a label saying how sure it is. After the run the figure is priced from the units fal.ai reports where that is possible, and the editor's own runs improve the next estimate.
+- **New fal.ai models reach you usually within hours, with working controls.** The catalog is synced several times a day, and each model's sliders, dropdowns and media inputs are built from its own schema, so a launch needs no plugin release.
+- **Usage goes straight onto your own fal.ai account.** You bring your own key and pay fal.ai's published rates. modelBridge adds no markup, no credits and no revenue share, and never holds the key on its servers.
+- **Spend is estimated before a run and measured after it.** An estimate is shown where one can be made, with a label saying how sure it is. After the run the figure is priced from the units fal.ai reports where that is possible, and your own runs improve the next estimate.
 - **Spend can be attributed per client and project.** Every generation is tagged at creation and exported as HTML or CSV, so an agency can bill fal.ai usage to the job it was for.
-- **Editors are pointed at fal.ai.** modelBridge presents itself as powered by fal.ai, the docs carry a [Why fal.ai ↗](https://docs.modelbridge.app/why-fal-ai/) page, and the in-panel Blog tab shows fal.ai's blog and fal.ai/learn articles with an Add button for each model they mention.
+- **fal.ai's news, next to your timeline.** The docs explain [why modelBridge runs on fal.ai ↗](https://docs.modelbridge.app/why-fal-ai/), and the in-panel Blog tab shows fal.ai's blog and fal.ai/learn articles with an Add button for each model they mention.
 
 Partnerships and technical questions: [info@modelbridge.app](mailto:info@modelbridge.app).
 
@@ -129,18 +129,11 @@ Ask the agent to generate something and it does not call fal.ai. It stages the r
 
 An agent that prepares a paid API call and structurally cannot complete it without a human is, we think, the right shape for this. The gate is code on the click path, not a system-prompt instruction — the only version of it that survives a model deciding otherwise.
 
-**What you approved is what runs.** A click before spending is a policy anyone can claim. The harder part is the gap between approving a request and firing it, and two state checks run at the click to close it:
-
-- **The model must still be the one you approved.** If the staged request belongs to a different model than the one now selected, the click refuses. It does not fall back to the current selection.
-- **The media must still be the media you saw.** A timeline selection changed after approval — or a different file dropped into the card — would otherwise send something you never reviewed, at a cost you were quoted for something else. What is in the card at the click is checked against what you approved, and a mismatch refuses.
-
-Neither refusal re-binds silently and neither guesses. Both say what changed and ask you to set the generation up again, because re-preparing is what re-shows you the inputs and the cost — the approval is for a specific request, and a changed request needs a new one.
+**What you approved is what runs.** If the model or the media changes after you approve, the click refuses rather than guessing, says what changed and asks you to set the generation up again, so you see the inputs and the cost once more.
 
 ### It reports what it did not look at
 
-Every tool that samples something — probing media, reading the Generate tab's card, watching a clip — returns how much of the request it actually covered, not just what it found: how many items were asked for, how many were actually opened, which were never opened and which could not be read. Each tool's own schema tells the model, in as many words, that a confident verdict over something it did not see is a false claim. The visual scan carries the same contract, and marks any per-frame entry that is a placeholder rather than a measurement, because a truncated vision response otherwise looks exactly like a complete one.
-
-This exists because the failure it prevents is invisible: a scan that silently covered 40 of 56 frames and reported "no issues" is indistinguishable from a clean sequence. The contract is what makes the difference legible to the model, and therefore to you.
+Every tool that samples something — probing media, reading the Generate tab's card, watching a clip — reports how much of the request it actually covered, not just what it found. A scan that silently covered 40 of 56 frames and reported "no issues" would look exactly like a clean sequence; this is what keeps a partial check from passing as a complete one.
 
 ### Prompt authoring for editors
 
@@ -178,7 +171,7 @@ modelBridge shows a cost estimate before you generate where fal.ai's pricing all
 
 Runs that fail after usage was already metered still show in your history, marked as failed — the receipt matches what actually ran. A run you stop after fal.ai has started it may still complete and be charged; Billing settles such rows against fal.ai's result afterwards.
 
-What fal.ai's billing signals do and do not tell an integration — the usage header, its retention, cancelled runs that complete, the endpoint a run is charged under, and what needs admin scope — is measured and written down in [COST_SIGNALS.md](COST_SIGNALS.md).
+What a provider's billing signals do and do not tell an integration is written down in [COST_SIGNALS.md](COST_SIGNALS.md).
 
 You pay fal.ai directly at their published rates. modelBridge takes no markup, no revenue share, no per-generation fee. Your fal.ai dashboard is always the final word on exact charges.
 
@@ -247,8 +240,8 @@ fal.ai's blog inside the panel. The Blog tab shows fal.ai's blog posts and fal.a
 | **Discovery & filters** | Paste-tolerant search (smart quotes, dashes and separator variants all match), paste-by-endpoint-ID, a filter for each category, and task filters — First + End Frame, Next Scene, Extend, Upscale & Enhance, Voice-over, Dubbing, Ratio Reframe & Expand, Add & Remove Objects. A model's place under a task filter is read from its own schema wherever the panel has it, so new models usually land in the right place without a release. Second rows narrow further by what a model returns or needs: Extend by *Full clip* or *Continuation*, Img-to-Img by *Image only*, *With a description* or *With a mask*, TTS and Voice-over by *Built-in voices*, *Your voice sample* or *Described voice*. Plus "Today's models", "Last 14 days" and LM Arena rankings. [Docs ↗](https://docs.modelbridge.app/features/trending/) |
 | **Source Monitor preview** | Evaluate results at full res in Premiere's own Source Monitor. Set In/Out to import a subclip. [Docs ↗](https://docs.modelbridge.app/features/preview-before-import/) |
 | **Mask editor** | Paint inpainting masks in-panel — brush, zoom, eraser, undo. No Photoshop roundtrip. [Docs ↗](https://docs.modelbridge.app/guides/inpainting/) |
-| **Trial + license lifecycle** | 14-day trial with full access. Your licence is re-checked regularly while the panel is open, and keeps working for 14 days without reaching us, so a short outage on our side does not lock you out. One licence covers two computers, one in use at a time; release a computer from Settings. Every licence state — trial, renewal due, failed payment, expired and the rest — is explained on Generate, Agent and Settings, each with the action that resolves it. [Docs ↗](https://docs.modelbridge.app/billing/subscription/) |
-| **Over-the-air updates** | New error messages, endpoint changes, feature flags — no reinstall. Updates are checked when the panel starts; error explanations are re-checked about hourly while the panel is open and visible, and feature flags and configuration apply from the next start. Curated pricing corrections ship bundled, in a plugin release. [Docs ↗](https://docs.modelbridge.app/features/ota-updates/) |
+| **Trial + license lifecycle** | 14-day trial with full access. Your licence keeps working offline for up to 14 days, so a short outage on our side does not lock you out. One licence covers two computers, one in use at a time; release a computer from Settings. Every licence state — trial, renewal due, failed payment, expired and the rest — is explained on Generate, Agent and Settings, each with the action that resolves it. [Docs ↗](https://docs.modelbridge.app/billing/subscription/) |
+| **Over-the-air updates** | New error messages, endpoint changes and configuration arrive without a reinstall. Curated pricing corrections ship bundled, in a plugin release. [Docs ↗](https://docs.modelbridge.app/features/ota-updates/) |
 | **Background generations** | Generations don't hold you hostage — switch models and the run keeps going in the background; restart Premiere and a recovery bar picks it up. Sound notification when ready. A run that stopped before anything reached fal.ai is marked *Not sent*; one that was sent but never answered is shown as unconfirmed rather than failed, because fal.ai may still have taken it. [Docs ↗](https://docs.modelbridge.app/features/background-generations/) |
 | **700+ parameter explanations** | Settings that need explaining carry an ⓘ. 700+ have a plain-language explanation written for editors; the rest show fal.ai's own description. Each field also has an entry in the [parameter index ↗](https://docs.modelbridge.app/academy/parameter-index/), which updates on its own twice a day, so a field from a model released this week still has a description and a link. [Docs ↗](https://docs.modelbridge.app/features/parameter-help/) |
 | **How long it will take** | After three successful runs of a model, the panel shows how long that model usually takes, beside the cost estimate. |
@@ -270,7 +263,7 @@ What does leave your machine, and where it goes:
 Two of those boundaries are enforced in the build rather than in policy, and both are checkable from files that ship:
 
 - **The media binary has no network code in it.** The FFmpeg that every extraction, probe and conversion runs through is compiled from source with `--disable-everything --disable-network --disable-autodetect` and an explicit allowlist, leaving exactly two protocols enabled: `file` and `pipe`. It cannot open a connection. The configure string and a per-architecture SHA-256 are recorded in `bin/ffmpeg-provenance.json`, which ships inside the extension — you do not have to take our word for the flags.
-- **Media paths are masked before transmission where applicable.** Absolute media paths are replaced with session-scoped references at a single choke point before anything is sent, and resolved back locally on the return trip; the model is told it is holding an opaque reference rather than a filesystem path. The filename still travels — the agent has to be able to name the clip. The masking boundary is described in [Privacy & Compliance](PRIVACY_AND_COMPLIANCE.md) §6.
+- **Media paths are masked before transmission where applicable.** Absolute media paths are replaced with session-scoped references before anything is sent, and resolved back locally on the return trip. The filename still travels — the agent has to be able to name the clip. The masking boundary is described in [Privacy & Compliance](PRIVACY_AND_COMPLIANCE.md) §6.
 
 For NDA work, see the [NDA editing guide ↗](https://docs.modelbridge.app/guides/editing-nda-footage/) for what each feature does and doesn't share.
 
@@ -293,28 +286,14 @@ The full write-up, with dated figures, is in [RELIABILITY.md](RELIABILITY.md).
   unavailable, 12 blocked because their output can never reach Premiere.
 - **Every field of every model is run through every layer.** A sweep sends 90,738
   candidate values for 11,919 fields of 1,289 models through each layer of the
-  product (2026-10-21). Its first run found 4,231 rows where the backend would send
-  what the schema rejects. The baseline shipped with 1.0.0 names one remaining row.
-- **One resolver per question, not one rule per model.** Enum, numeric and
-  conditional-requirement answers each come from one shared resolver that every
-  layer calls, so a new schema shape is handled once, for every model carrying it.
-- **Help coverage is checked, and AI drafts are gated.** Removing help from a
-  catalog field fails a commit, and a field fal.ai adds is recorded with its age
-  until its help lands. Every field has an entry on the generated
-  [parameter index ↗](https://docs.modelbridge.app/academy/parameter-index/).
-  AI-drafted help texts are discarded unless they quote their source and every
-  number traces to the provider, and a person merges them.
-- **Guards run before a commit, a push and a release**, and each guard is proven
-  able to fail on a planted defect.
-- **What runs is recorded.** Panel and Worker deploys are recorded by commit and can
-  be checked against production at any moment.
-- **Every licence state is replayed through the real Worker.** 25 scenarios replay
-  the licence states and the transitions between them.
+  product (2026-10-21). Automated guards run before every commit, push and release.
+- **Help coverage is checked.** Every field has an entry on the generated
+  [parameter index ↗](https://docs.modelbridge.app/academy/parameter-index/), and
+  AI-drafted help texts are reviewed by a person before they ship.
+- **Licence states and interrupted runs are tested.** Every licence state and the
+  transitions between them are replayed in tests.
 - **A paid generation is not lost.** A dropped connection is not shown as a failed
-  generation, a run interrupted by a restart is resumed, and an upload is given up
-  only when it stalls, not when a clock runs out.
-- **Findings are confirmed in the running panel and with the cheapest real
-  generation that settles them.**
+  generation, and a run interrupted by a restart is resumed.
 
 ---
 
@@ -370,7 +349,7 @@ The JSON files at the root are live configuration, not documentation, and instal
 | **Implemented** | Present in the product described here |
 | **Built but disabled** | Implemented, but not currently available to users |
 | **Measured** | The document gives the date and the method |
-| **Roadmap / under consideration** | A direction, not a product commitment |
+| **Under consideration** | A direction, not a product commitment |
 
 ---
 
@@ -381,29 +360,26 @@ This repository is written for engineers evaluating the integration, not for edi
 | If you want to know | Read |
 |---|---|
 | What it does, and why anyone would run it | The sections above |
-| How it is built, how it degrades, and what it depends on | [ARCHITECTURE.md](ARCHITECTURE.md) |
-| What it asks of each service and how often, how fast it starts and responds, and whether it holds up over years — memory, the bound on every persistent surface, which timers pause when the panel is hidden, and what is deliberately left uncapped | [PERFORMANCE_AND_LOAD.md](PERFORMANCE_AND_LOAD.md) |
+| How it is built, at a high level, and how it degrades | [ARCHITECTURE.md](ARCHITECTURE.md) |
+| What it asks of each service, how fast it starts and responds, and whether it holds up over time | [PERFORMANCE_AND_LOAD.md](PERFORMANCE_AND_LOAD.md) |
 | What we considered for the fal.ai API path, and why we said no | [API_OPTIMIZATION_DECISIONS.md](API_OPTIMIZATION_DECISIONS.md) |
-| **Whether we understand what we are taking on** — the CEP→UXP transition measured in quotas with denominators, the things that cannot be adapted at all, seven open platform questions, the no-go criteria for our own beta, and a section on the decisions we got wrong | [UXP_MIGRATION.md](UXP_MIGRATION.md) |
-| What fal.ai's billing signals tell an integration, where counting stops, and how the estimate learns | [COST_SIGNALS.md](COST_SIGNALS.md) |
-| How the local backend, the keys and the licence are defended, and what is accepted | [SECURITY.md](SECURITY.md) |
-| How a growing catalog is kept from breaking the panel — scheduled catalog verification, the full-catalog interpretation sweep, shared resolvers, parameter-help coverage, guards, deploy provenance, the licence-state simulator and run-time recovery, with dated figures | [RELIABILITY.md](RELIABILITY.md) |
+| Where the CEP → UXP transition stands, the no-go criteria for our own beta, and what we corrected | [UXP_MIGRATION.md](UXP_MIGRATION.md) |
+| What a provider's billing signals tell an integration, and where counting stops | [COST_SIGNALS.md](COST_SIGNALS.md) |
+| How keys and the licence are protected, and what is accepted | [SECURITY.md](SECURITY.md) |
+| How a growing catalog is kept from breaking the panel, with dated figures | [RELIABILITY.md](RELIABILITY.md) |
 | What data goes where, to which processor, and what never leaves the machine | [PRIVACY_AND_COMPLIANCE.md](PRIVACY_AND_COMPLIANCE.md) |
 | Which open-source components ship, and under what terms | [NOTICE.md](NOTICE.md) |
-| What is planned, and roughly when | [ROADMAP.md](ROADMAP.md) |
 
 ### A reading order for the integration
 
-In order, about twenty-five minutes:
+In order:
 
 1. The workflow and cost sections above — the editorial problem, and how cost is estimated before a run and measured after it.
-2. [ARCHITECTURE.md](ARCHITECTURE.md) → *Consuming the fal.ai API in production* — the schema as the interface, why a status word is not the whole status, and why every cost label names whose arithmetic produced it.
+2. [ARCHITECTURE.md](ARCHITECTURE.md) — how the panel consumes the fal.ai API in production.
 3. [COST_SIGNALS.md](COST_SIGNALS.md) — what a provider's billing signals do and do not tell an integration.
-4. [PERFORMANCE_AND_LOAD.md](PERFORMANCE_AND_LOAD.md) — what we ask of each service, at what cadence, and the largest thing we have not measured.
-5. [UXP_MIGRATION.md](UXP_MIGRATION.md) §8 claim register and §4 — what we got wrong.
-6. [SECURITY.md](SECURITY.md) → *What is accepted, and why*.
-
-**On the Premiere Pro platform side**, [UXP_MIGRATION.md](UXP_MIGRATION.md) is the place to start: the CEP → UXP transition measured with denominators, what cannot be adapted, and seven open platform questions.
+4. [PERFORMANCE_AND_LOAD.md](PERFORMANCE_AND_LOAD.md) — what we ask of each service, and at what cadence.
+5. [UXP_MIGRATION.md](UXP_MIGRATION.md) — the platform transition and our no-go criteria.
+6. [SECURITY.md](SECURITY.md) — what is protected, and what is accepted.
 
 ---
 
@@ -421,12 +397,11 @@ In order, about twenty-five minutes:
 - **[Documentation ↗](https://docs.modelbridge.app/what-is-modelbridge/)** — 91 pages (2026-11-24): guides, features, Academy, troubleshooting, legal
 - **[Live catalog ↗](https://docs.modelbridge.app/models/available-models/)** — about 1,200 models, refreshed several times a day
 - **[Architecture overview](ARCHITECTURE.md)** — high-level system design
-- **[Built for reliability](RELIABILITY.md)** — catalog verification, the interpretation sweep, guards and deploy provenance, with measured figures
-- **[CEP → UXP migration](UXP_MIGRATION.md)** — what is measured, what cannot be adapted, and the open platform questions
-- **[Security](SECURITY.md)** — the local backend, credentials, licence checks and what is accepted
+- **[Built for reliability](RELIABILITY.md)** — catalog verification, the interpretation sweep and guards, with measured figures
+- **[CEP → UXP migration](UXP_MIGRATION.md)** — where the transition stands, and the no-go criteria for our beta
+- **[Security](SECURITY.md)** — credentials, licence checks and what is accepted
 - **[Privacy & Compliance](PRIVACY_AND_COMPLIANCE.md)** — data flows, subprocessors, what each feature sends
 - **[Third-party notices](NOTICE.md)** — open-source components and their licences
-- **[Roadmap](ROADMAP.md)** — Agent Mode, which models make the final cut, the UXP migration, team features
 - **[Subscribe ↗](https://docs.modelbridge.app/billing/subscription/)** — pricing, trial, and sign-up
 - **[Support](mailto:info@modelbridge.app)** — bugs, feature requests, and security reports
 - **[Billing ↗](https://app.lemonsqueezy.com/my-orders)** — invoices, refunds and cancellation, handled by Lemon Squeezy as Merchant of Record
@@ -437,7 +412,7 @@ In order, about twenty-five minutes:
 
 modelBridge is built for professional editors — freelancers, agency teams, and motion designers who use AI generation as part of real client-delivery work.
 
-Actively preparing for Adobe's UXP: platform-specific code is moving behind adapters, and the parts that cannot be adapted — process spawning, and timeline operations that depend on Premiere's unsupported QE DOM — are measured and documented rather than assumed away. See [UXP_MIGRATION.md](UXP_MIGRATION.md).
+Actively preparing for Adobe's UXP. See [UXP_MIGRATION.md](UXP_MIGRATION.md).
 
 ---
 
