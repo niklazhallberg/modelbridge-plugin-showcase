@@ -10,7 +10,7 @@ If you find an open-source component in modelBridge that is listed in neither, p
 
 ## MCP-imported Premiere Pro tools
 
-The Agent Mode tool inventory includes Premiere Pro control tools imported from the open-source Premiere Pro MCP project by leancoderkavy, distributed under the MIT License: 74 of Agent Mode's 135 tools, counted 2026-11-24.
+The Agent Mode tool inventory includes Premiere Pro control tools imported from the open-source Premiere Pro MCP project by leancoderkavy, distributed under the MIT License.
 
 - Upstream: <https://github.com/leancoderkavy/premiere-pro-mcp>
 - License: MIT
