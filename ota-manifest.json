@@ -1,6 +1,6 @@
 {
-  "version": "1.9.11",
-  "updatedAt": "2026-10-25T21:25:16Z",
+  "version": "1.9.12",
+  "updatedAt": "2026-11-23T12:00:00Z",
   "minPluginVersion": "1.0.0",
   "enabled": true,
   "featured_models": [
@@ -22,8 +22,8 @@
   "files": {
     "error-docs": {
       "url": "https://raw.githubusercontent.com/niklazhallberg/modelbridge-plugin-showcase/main/error-docs.json",
-      "sha256": "96193b489cd35f22fc116131f808a6bd5fdd45db21caabf337b70f8e5f998035",
-      "version": "1.8.8"
+      "sha256": "a9051cc8c166da140330b11d7b42f0a30147f324d5186c3168edd9a710c166a8",
+      "version": "1.8.9"
     },
     "error-copy": {
       "url": "https://raw.githubusercontent.com/niklazhallberg/modelbridge-plugin-showcase/main/error-copy.json",

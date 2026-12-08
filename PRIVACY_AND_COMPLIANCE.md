@@ -32,12 +32,12 @@ Preferences, generation history (including prompts), API keys, installed models,
              │              │              │
              ▼              ▼              ▼
      ┌───────────┐  ┌──────────────┐  ┌───────────────┐
-     │  fal.ai   │  │  Cloudflare  │  │  LemonSqueezy │
+     │  fal.ai   │  │  Cloudflare  │  │    Stripe     │
      │           │  │  Worker      │  │               │
-     │ Prompts,  │  │ Error telem. │  │ License key,  │
-     │ media,    │  │ License val. │  │ device name — │
-     │ generated │  │ Catalog mon. │  │ relayed by the│
-     │ content   │  │              │  │ Worker        │
+     │ Prompts,  │  │ Error telem. │  │ Checkout and  │
+     │ media,    │  │ License val. │  │ the customer  │
+     │ generated │  │ Catalog mon. │  │ portal, in the│
+     │ content   │  │              │  │ browser       │
      │           │  │ (no prompts, │  │ (no prompts,  │
      │ (user's   │  │  no media,   │  │  no media,    │
      │  own key) │  │  no API keys)│  │  no API keys) │
@@ -49,7 +49,7 @@ Preferences, generation history (including prompts), API keys, installed models,
      this path         pricing supplements
 ```
 
-The diagram shows the main paths only. Agent Mode goes directly to Anthropic (§6), and Enhance to Anthropic or to a Google model through fal.ai (§4). The plugin never calls Lemon Squeezy itself; the browser reaches it only for checkout and the customer portal. Exchange rates (frankfurter.dev) and model thumbnails (fal.ai's media hosts, Google Cloud Storage, X) are fetched with no identifier, though each host sees the IP address.
+The diagram shows the main paths only. Agent Mode goes directly to Anthropic (§6), and Enhance to Anthropic or to a Google model through fal.ai (§4). The plugin never calls Stripe itself; the browser reaches it only for checkout and the customer portal. Exchange rates (frankfurter.dev) and model thumbnails (fal.ai's media hosts, Google Cloud Storage, X) are fetched with no identifier, though each host sees the IP address.
 
 ### Live preview in mobile (Mobile Preview)
 
@@ -91,7 +91,7 @@ Retention for each server-side category is in the policy's [What we receive and 
 
 ### Licence checks
 
-A licence check carries the licence key, the installation identifier and a device name: platform, processor model and a random four-character tag, for example "macOS · Apple M2 Pro · 3f9a". The device name goes on to the payment provider so a licence's computers can be told apart. Since 2026-09-27 it holds no network name; a device activated earlier keeps its old name until reactivated. No creative content travels with a check.
+A licence check carries the licence key, the installation identifier and a device name: platform, processor model and a random four-character tag, for example "macOS · Apple M2 Pro · 3f9a". The device name stays with the licence service, so a licence's computers can be told apart. Since 2026-09-27 it holds no network name; a device activated earlier keeps its old name until reactivated. No creative content travels with a check.
 
 ### What modelBridge's own servers never receive
 
@@ -127,13 +127,13 @@ The policy's [Who else handles the data](https://docs.modelbridge.app/legal/priv
 | Processor | Role | Data received | Relationship |
 |---|---|---|---|
 | **Cloudflare** (Workers + KV) | Hosting and storage, including the preview service | Everything modelBridge holds server-side (§2), and the IP address of every request | Processor |
-| **Lemon Squeezy** (Link, LLC, formerly Lemon Squeezy LLC, a Stripe company) | Merchant of Record: payments, subscriptions, licence validation | Licence key, customer email, instance ID including the device name, payment details | **Independent controller** (Art. 4(7)). We never receive payment details |
+| **Stripe**, through its affiliate Sold through Link, LLC ("Link") | Merchant of Record: payments and subscriptions | Customer email, billing address, payment details, entered by the customer at checkout. No licence key and nothing about the computer | **Independent controller** (Art. 4(7)). We never receive payment details |
 | **fal.ai** (Features & Labels, Inc.) | Generation, schema and pricing APIs, and the language-model endpoint behind Enhance | Prompts, media and generated content, direct from the device on the user's key, with a header naming the modelBridge version (no identifier). The Enhance payload below | Separate controller; the user contracts directly with fal.ai |
 | **Google** (via fal.ai) | Runs Enhance on the fal.ai branch: a Gemini model on fal.ai's language-model endpoint | Prompt text, model name and category, duration, aspect ratio and resolution, and up to four images when media is attached. Only on an Enhance press | Reached on the user's fal.ai key; modelBridge chooses the model; the user's relationship is with fal.ai |
 | **Anthropic** (Agent Mode; Enhance with an Anthropic key) | Timeline editing by chat; prompt rewriting | What §6 lists, and the Enhance payload on the Anthropic branch. Direct from the device on the user's key | Separate controller; the user contracts directly with Anthropic |
 | **Anthropic** (model insights) | Worker background enrichment | Public model and creator metadata. No user content | No user data |
 | **Pushover** (Pushover, LLC) | Developer operational alerts | Operational counts, bug-report notices with only the model and report ID, licence and subscription IDs, erasure notices with a record count only, and a rating's free-text comment (unlinked, §3). Never an email, a name or any part of a licence key | Pseudonymous IDs. No DPA; not certified under the EU–US Data Privacy Framework |
-| **Resend** (Resend, Inc.) | Delivers the bug-report email | The report as listed in §1, screenshots with filenames included | Processor; DPF certification and Standard Contractual Clauses |
+| **Resend** (Resend, Inc.) | Delivers the licence key email and the bug-report email | The customer's email address and licence key; the report as listed in §1, screenshots with filenames included | Processor; DPF certification and Standard Contractual Clauses |
 | **STRATO** (STRATO GmbH) | Hosts the support mailbox, Germany | The emailed bug-report copy and any email sent to us | Processor |
 | **Vercel** | Hosts the documentation website | Visitors' IP address and browser details. Nothing from the panel | Processor |
 | **GitHub** (Microsoft) | Remote config CDN (read-only) | GET requests with no identifier; GitHub sees the IP address | No user data sent |

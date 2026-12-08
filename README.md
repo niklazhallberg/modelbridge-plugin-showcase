@@ -6,7 +6,7 @@
 
 Pick a model, see the result in Premiere's Source Monitor, press Import. It lands on your timeline in the right place. No browser tabs, no downloads, no manual imports.
 
-- **About 1,000+ fal.ai image, video and audio models**, linked into Premiere (1,190 in the live catalog on 2026-11-21, [live catalog ↗](https://docs.modelbridge.app/models/available-models/))
+- **1,000+ fal.ai image, video and audio models**, linked into Premiere ([live catalog ↗](https://docs.modelbridge.app/models/available-models/))
 - **New models arrive on their own, controls already built.** modelBridge syncs with fal.ai several times a day, and every model's sliders, dropdowns and media inputs are generated from its own spec. No plugin update, no per-model code
 - **Your own fal.ai key, no markup.** You pay fal.ai directly at its published rates
 - **Optional Agent Mode, powered by Claude**, on your own Anthropic key
@@ -26,7 +26,7 @@ Evaluating the integration? Start with [Built on fal.ai, paid on your own accoun
 
 **Two automatic systems compound.** New models arrive on their own — modelBridge watches fal.ai several times a day, and the panel's news banner tells you when new ones are ready. And every one of those new models arrives with its input fields already built, generated from its schema at runtime, so it's ready to try inside your Premiere project as soon as you see it in the panel. You don't update, you don't configure, you don't wait. Bridging the gap between imagination and execution.
 
-That's how one plugin keeps up with the whole fal.ai catalogue in these categories — 1,190 models in the live catalog on 2026-11-21. Every model is listed by category under [Available models ↗](https://docs.modelbridge.app/models/available-models/) in the modelBridge documentation, refreshed several times a day.
+That's how one plugin keeps up with the whole fal.ai catalogue in these categories, 1,000+ models. Every model is listed by category under [Available models ↗](https://docs.modelbridge.app/models/available-models/) in the modelBridge documentation, refreshed several times a day.
 
 **From a fal.ai launch to your timeline:**
 
@@ -71,7 +71,7 @@ modelBridge is the link between them, and it is deliberately independent of eith
 ## What changes for the editor
 
 - **Time back.** No browser tab, no download folder, no re-import. A generated clip replaces its source on the same track and timecode, fitted to the frame.
-- **One clear next step.** New models arrive with one-click Add, task filters narrow about 1,200 models to the ones that fit the job, and the agent explains any model in plain language.
+- **One clear next step.** New models arrive with one-click Add, task filters narrow 1,000+ models to the ones that fit the job, and the agent explains any model in plain language.
 - **Ahead without chasing the news.** A model released on fal.ai is usually in the panel within hours, with its controls already built. modelBridge follows the launches so you don't have to.
 - **Cost estimates that learn from your own runs.** No one can quote the exact price of a generation before it runs, so modelBridge shows an estimate and says how sure it is. The more you use a model, the closer the figure gets to what you typically pay for it. Mistakes are learned too: a limit fal.ai has rejected once is caught before it can cost you again. [How estimates work ↗](https://docs.modelbridge.app/models/costs/)
 
@@ -338,7 +338,7 @@ In PowerShell, `Get-FileHash modelBridge-1.0.0-windows-702979ca.zip -Algorithm S
 
 ## Pricing
 
-**$19/month** or **$182/year** (save 20%), plus VAT or sales tax where it applies, sold through Lemon Squeezy as Merchant of Record. The 14-day free trial starts with a card or PayPal, and Lemon Squeezy takes the first payment on day 15 unless you cancel before then. No generations are included: you bring your own fal.ai key — and your own Anthropic key for Agent Mode — and pay those providers directly at their published rates, with no markup, no credit system and no revenue share. A lapsed subscription drops to read-only and your data stays. [Pricing details ↗](https://docs.modelbridge.app/billing/subscription/)
+**$19/month** or **$182/year** (save 20%), plus VAT or sales tax where it applies, with payments handled by Stripe. The 14-day free trial starts with a card, and the first payment is taken on day 15 unless you cancel before then. No generations are included: you bring your own fal.ai key — and your own Anthropic key for Agent Mode — and pay those providers directly at their published rates, with no markup, no credit system and no revenue share. A lapsed subscription drops to read-only and your data stays. [Pricing details ↗](https://docs.modelbridge.app/billing/subscription/)
 
 ---
 
@@ -348,7 +348,7 @@ A public engineering record for modelBridge. The plugin source is private, and c
 
 The JSON files at the root are live configuration, not documentation, and installed panels fetch them from this repository. `ota-manifest.json` lists the payloads with a SHA-256 for each; a payload that does not match its pin is ignored, and the workflows in `.github/` check every pin on each change. `pricing-supplements.json` is a schema example only, because real pricing ships inside the plugin.
 
-**Coverage.** Eleven fal.ai categories used in editing: text-to-image, image-to-image, text-to-video, image-to-video, video-to-video, audio-to-video, text-to-audio, audio-to-audio, video-to-audio, text-to-speech and speech-to-speech. Three model counts appear in this repository, and they measure different things: the **live catalog** on docs.modelbridge.app (1,190 models on 2026-11-21, 1,191 on 2026-11-24), the **scheduled CI verification** (on 2026-11-21: 1,172 verified, 16 offered through a prompt interface, 12 blocked), and the **panel's own count of installable models** (1,296 on 2026-10-21, the date of the reliability measurements). None of them is a count of models tested through a paid generation. The [live catalog ↗](https://docs.modelbridge.app/models/available-models/) carries today's figure. 3D, training, transcription, captioning, text or structured-data output, and general language or vision models are out of scope on purpose.
+**Coverage.** Eleven fal.ai categories used in editing: text-to-image, image-to-image, text-to-video, image-to-video, video-to-video, audio-to-video, text-to-audio, audio-to-audio, video-to-audio, text-to-speech and speech-to-speech. The catalog holds 1,000+ models, and the [live catalog ↗](https://docs.modelbridge.app/models/available-models/) carries today's exact figure. The dated figures in [RELIABILITY.md](RELIABILITY.md) are measurements taken on the day stated beside each one; none of them is a count of models tested through a paid generation. 3D, training, transcription, captioning, text or structured-data output, and general language or vision models are out of scope on purpose.
 
 **How to read the claims.**
 
@@ -403,7 +403,7 @@ In order:
 ## Links
 
 - **[Documentation ↗](https://docs.modelbridge.app/what-is-modelbridge/)** — 91 pages (2026-11-24): guides, features, Academy, troubleshooting, legal
-- **[Live catalog ↗](https://docs.modelbridge.app/models/available-models/)** — about 1,200 models, refreshed several times a day
+- **[Live catalog ↗](https://docs.modelbridge.app/models/available-models/)** — 1,000+ models, refreshed several times a day
 - **[Architecture overview](ARCHITECTURE.md)** — high-level system design
 - **[Built for reliability](RELIABILITY.md)** — catalog verification, the interpretation sweep and guards, with measured figures
 - **[CEP → UXP migration](UXP_MIGRATION.md)** — where the transition stands, and the no-go criteria for our beta
@@ -412,7 +412,7 @@ In order:
 - **[Third-party notices](NOTICE.md)** — open-source components and their licences
 - **[Subscribe ↗](https://docs.modelbridge.app/billing/subscription/)** — pricing, trial, and sign-up
 - **[Support](mailto:info@modelbridge.app)** — bugs, feature requests, and security reports
-- **[Billing ↗](https://app.lemonsqueezy.com/my-orders)** — invoices, refunds and cancellation, handled by Lemon Squeezy as Merchant of Record
+- **[Billing ↗](https://modelbridge.app/account)** — invoices, your card and cancellation in the customer portal; payments are handled by Stripe
 
 ---
 
@@ -424,6 +424,6 @@ Actively preparing for Adobe's UXP. See [UXP_MIGRATION.md](UXP_MIGRATION.md).
 
 ---
 
-modelBridge is built and run by Niklaz Hallberg, Creative Technologist & AI Lead, as a sole proprietorship registered in Sweden and based in Stockholm. Purchases are processed by Lemon Squeezy as Merchant of Record. Contact: [info@modelbridge.app](mailto:info@modelbridge.app).
+modelBridge is built and run by Niklaz Hallberg, Creative Technologist & AI Lead, as a sole proprietorship registered in Sweden and based in Stockholm. Payments are handled by Stripe. Contact: [info@modelbridge.app](mailto:info@modelbridge.app).
 
 © 2025–2026 Niklaz Hallberg. All rights reserved.
