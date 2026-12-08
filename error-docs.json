@@ -10,13 +10,13 @@
       "steps": [
         "Open Settings → Subscription and read the card — it names the state and what changes it",
         "If your subscription is active, try again in a moment — modelBridge re-checks your subscription as soon as a request is refused",
-        "If it has lapsed, subscribe again from that card — a new subscription comes with a new license key by email; paste it there. If a payment failed instead, update your payment method in the Lemon Squeezy customer portal — the same key works again once modelBridge has re-checked the subscription",
-        "If you have paid and still see this, send a bug report from Settings → Plugin Feature & Bug Report — it carries the reason word (for example status:expired) that support needs. Questions about a charge, a card or a refund go to Lemon Squeezy, who handle billing as Merchant of Record"
+        "If it has lapsed, subscribe again from that card — a new subscription comes with a new license key by email; paste it there. If a payment failed instead, update your payment method in the customer portal (modelbridge.app/account) — the same key works again once modelBridge has re-checked the subscription",
+        "If you have paid and still see this, send a bug report from Settings → Plugin Feature & Bug Report — it carries the reason word (for example status:expired) that support needs. Questions about a charge, a card or a refund go to the customer portal (modelbridge.app/account), run by our payment partner as Merchant of Record"
       ],
       "externalLinks": [
         {
           "label": "Manage your subscription",
-          "url": "https://app.lemonsqueezy.com/my-orders"
+          "url": "https://modelbridge.app/account"
         }
       ]
     },
@@ -80,7 +80,7 @@
       "slug": "import-timeout",
       "cause": "The generated file was downloaded but Premiere Pro took too long to import it into the project.",
       "steps": [
-        "Try importing the file manually from the downloads folder",
+        "Try importing the file manually from the modelBridge_Media folder beside your project file",
         "Check that Premiere Pro is not busy with another operation",
         "Restart Premiere Pro if the issue persists"
       ],
@@ -90,7 +90,7 @@
       "slug": "import-failed",
       "cause": "The generated file was downloaded but Premiere Pro could not import it. The file may be in a format Premiere does not support.",
       "steps": [
-        "Try importing the file manually from the downloads folder",
+        "Try importing the file manually from the modelBridge_Media folder beside your project file",
         "Check that the file is not corrupted by opening it in another application",
         "If the model outputs an unsupported format, try a different model"
       ],
@@ -333,7 +333,7 @@
       "externalLinks": [
         {
           "label": "Manage your subscription",
-          "url": "https://app.lemonsqueezy.com/my-orders"
+          "url": "https://modelbridge.app/account"
         }
       ]
     },
@@ -342,13 +342,13 @@
       "cause": "Your modelBridge license is already active on two computers — the most your plan allows.",
       "steps": [
         "On the computer you no longer use, open Settings → Activations → Devices and release it",
-        "Or release it in your Lemon Squeezy customer portal at app.lemonsqueezy.com/my-orders",
+        "Or release it at modelbridge.app/devices with your license key",
         "Then activate again on this computer"
       ],
       "externalLinks": [
         {
           "label": "Manage Devices",
-          "url": "https://app.lemonsqueezy.com/my-orders"
+          "url": "https://modelbridge.app/devices"
         }
       ]
     },
@@ -357,8 +357,7 @@
       "cause": "The modelBridge extension did not initialize completely. This usually happens after a Premiere Pro update or if the extension files were modified.",
       "steps": [
         "Close and reopen Premiere Pro",
-        "If the issue persists, reinstall modelBridge from the installer",
-        "Check that unsigned extensions are enabled (PlayerDebugMode)"
+        "If the issue persists, reinstall modelBridge from the installer"
       ],
       "externalLinks": []
     },
@@ -622,27 +621,27 @@
       "steps": [
         "Press Generate (or send your message) again on this computer — that makes it the active one",
         "The other computer will see this same notice the next time it tries, and its next press takes the license back",
-        "If you do not recognise the computer named in the message, free it up in your Lemon Squeezy customer portal, then paste your license key once under Settings → Subscription"
+        "If you do not recognise the computer named in the message, free it up at modelbridge.app/devices with your license key, then paste your license key once under Settings → Subscription"
       ],
       "externalLinks": [
         {
           "label": "Manage your devices",
-          "url": "https://app.lemonsqueezy.com/my-orders"
+          "url": "https://modelbridge.app/devices"
         }
       ]
     },
     "LICENSE_RELEASED": {
       "slug": "activation-released",
-      "cause": "{{b:This computer’s activation was released, so the request was stopped before it reached fal.ai or Anthropic.}} An activation is released from your Lemon Squeezy account, from the Devices card on another computer, or by modelBridge support. Your subscription itself is unaffected; nothing was sent to a provider and nothing was charged.",
+      "cause": "{{b:This computer’s activation was released, so the request was stopped before it reached fal.ai or Anthropic.}} An activation is released at modelbridge.app/devices, from the Devices card on another computer, or by modelBridge support. Your subscription itself is unaffected; nothing was sent to a provider and nothing was charged.",
       "steps": [
-        "Open Settings → Subscription and paste your license key — it is in your Lemon Squeezy receipt email",
+        "Open Settings → Subscription and paste your license key — it is in the email you got when you subscribed (or get it again at modelbridge.app/lost-key)",
         "Re-entering the key on a computer that was released reuses its slot; it does not use up another one",
-        "If activation answers that the license is already active on two computers, release one you no longer use first — in Settings → Activations → Devices on that computer, or in your Lemon Squeezy customer portal"
+        "If activation answers that the license is already active on two computers, release one you no longer use first — in Settings → Activations → Devices on that computer, or at modelbridge.app/devices with your license key"
       ],
       "externalLinks": [
         {
           "label": "Manage your devices",
-          "url": "https://app.lemonsqueezy.com/my-orders"
+          "url": "https://modelbridge.app/devices"
         }
       ]
     },
@@ -650,7 +649,7 @@
       "slug": "import-failed",
       "cause": "The generated file was downloaded but Premiere Pro could not import it. The file may be in a format Premiere does not support.",
       "steps": [
-        "Try importing the file manually from the downloads folder",
+        "Try importing the file manually from the modelBridge_Media folder beside your project file",
         "Check that the file is not corrupted by opening it in another application",
         "If the model outputs an unsupported format, try a different model"
       ],

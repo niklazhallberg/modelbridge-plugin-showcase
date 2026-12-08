@@ -175,9 +175,9 @@ the Generate tab, the Agent tab and Settings. Licence handling is described in
 [Security](SECURITY.md).
 
 A licence simulator replays those states, and the transitions between them, the
-way Lemon Squeezy produces them, through the real licence service code in a
+way the payment provider produces them, through the real licence service code in a
 sandbox and on through the shipped panel code. Nothing touches production state
-or Lemon Squeezy.
+or the payment provider.
 
 Run on 2026-10-21: **25 scenarios, each reaching its intended state with zero
 findings, in about 15 seconds.**

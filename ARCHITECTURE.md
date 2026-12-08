@@ -68,7 +68,7 @@ flowchart TD
 
 | | |
 |---|---|
-| Supported AI models | About 1,200 models (1,190 in the live catalogue on 2026-11-21) across 11 supported image, video, and audio generation or transformation categories — see [README.md](README.md) |
+| Supported AI models | 1,000+ models across 11 supported image, video, and audio generation or transformation categories — see [README.md](README.md) |
 | Catalogue verification | Re-verified twice a day. On 2026-11-21: 1,172 verified, 16 offered through a prompt interface, 12 blocked. Figures in [RELIABILITY.md](RELIABILITY.md) |
 | Agent Mode tools | 135 (counted 2026-11-24), each with its own schema |
 | Panel codebase | About 229,000 lines of JavaScript and CSS (counted 2026-10-23), plus the ExtendScript host layer and the local backend |
@@ -231,7 +231,7 @@ The modelBridge codebase — panel, design system, cloud operations service, sch
 | External service | Role | License / Terms |
 |---|---|---|
 | fal.ai API | AI model generation, schema, pricing, catalog | Commercial API — user authenticates with their own key |
-| Lemon Squeezy | Merchant of Record: subscription billing, license validation | Commercial SaaS |
+| Stripe | Payments and subscription billing, with Link (Sold through Link, LLC) as Merchant of Record | Commercial SaaS |
 | GitHub raw content | OTA delivery, each file verified against a pinned hash | Public CDN — read-only, no user data sent |
 | Anthropic API | Agent Mode, and Enhance when an Anthropic key is present | Commercial API — user authenticates with their own key |
 | Cloudflare Workers | modelBridge's own service: licence checks, catalog monitoring, news feed, support reports | Operated by modelBridge |
