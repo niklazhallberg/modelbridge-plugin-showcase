@@ -155,7 +155,7 @@ Agent Mode is a natural-language layer on top of modelBridge's Premiere Pro inte
 
 **Available models.** Claude Haiku 5.5 (default, fast + cheap) and Claude Sonnet 5.5 (deeper reasoning). Editors can switch at any point in a conversation.
 
-**Privacy.** Conversations are sent directly to Anthropic's API using the editor's own key. modelBridge does not store, log, or relay conversation content. Absolute media paths are replaced with session-scoped references before anything is sent; filenames still travel, and a few kinds of path travel as written. The exact boundary is in [PRIVACY_AND_COMPLIANCE.md](PRIVACY_AND_COMPLIANCE.md).
+**Privacy.** Conversations are sent directly to Anthropic's API using the editor's own key. modelBridge's servers do not store, log, or relay conversation content. Chats are kept on the editor's own computer, per Premiere project, until the editor deletes them or 30 days after last use. Absolute media paths are replaced with session-scoped references before anything is sent; filenames still travel, and a few kinds of path travel as written. The exact boundary is in [PRIVACY_AND_COMPLIANCE.md](PRIVACY_AND_COMPLIANCE.md).
 
 ### Adobe Premiere Pro
 
