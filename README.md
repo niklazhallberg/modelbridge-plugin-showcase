@@ -299,32 +299,40 @@ The full write-up, with dated figures, is in [RELIABILITY.md](RELIABILITY.md).
 
 ## Getting started
 
-modelBridge 1.0.0 installs from a signed, notarised macOS installer: **[download it from the v1.0.0 release](https://github.com/niklazhallberg/modelbridge-plugin-showcase/releases/tag/v1.0.0)**. Quit Premiere Pro, run the installer, then open Premiere Pro and choose Window → Extensions → modelBridge. A setup guide asks for your licence key, or starts the 14-day trial, and your fal.ai key; an Anthropic key is optional and turns on Agent Mode. The full sequence is in the [installation guide ↗](https://docs.modelbridge.app/getting-started/installation/).
+modelBridge 1.0.0 installs on a Mac from a signed, notarised installer and on Windows from a zip with an install script: **[download either from the v1.0.0 release](https://github.com/niklazhallberg/modelbridge-plugin-showcase/releases/tag/v1.0.0)**. Quit Premiere Pro, run the installer (on Windows: extract the whole zip and double-click Install modelBridge), then open Premiere Pro and choose Window → Extensions → modelBridge AI Studio. A setup guide asks for your licence key, or starts the 14-day trial, and your fal.ai key; an Anthropic key is optional and turns on Agent Mode. The full sequence is in the [installation guide ↗](https://docs.modelbridge.app/getting-started/installation/).
 
 The download is free; generating needs an active trial or subscription. Installing or using modelBridge means accepting its [Terms and Conditions ↗](https://docs.modelbridge.app/legal/terms-and-conditions/).
 
-**Check the download before you run it.** The installer is `modelBridge-1.0.0-mac-bb945e1c-79c5ce39.pkg`, and its SHA-256 is:
+**Check the download before you run it.** The Mac installer is `modelBridge-1.0.0-mac-702979ca-00926959.pkg`, and its SHA-256 is:
 
 ```
-79c5ce39d4acec010424951d8d297a08524e9707578686d830ea516ed398c949
+00926959a9a21774056576d615af05e7737223e5f3e4326f4f2d25ec2fb2dfe7
 ```
 
 The eight characters before `.pkg` in the filename are the first eight of that hash. With the `.pkg` and the `.sha256` file from the release in the same folder:
 
 ```sh
-shasum -a 256 -c modelBridge-1.0.0-mac-bb945e1c-79c5ce39.pkg.sha256
-# modelBridge-1.0.0-mac-bb945e1c-79c5ce39.pkg: OK
+shasum -a 256 -c modelBridge-1.0.0-mac-702979ca-00926959.pkg.sha256
+# modelBridge-1.0.0-mac-702979ca-00926959.pkg: OK
 
-pkgutil --check-signature modelBridge-1.0.0-mac-bb945e1c-79c5ce39.pkg
+pkgutil --check-signature modelBridge-1.0.0-mac-702979ca-00926959.pkg
 # Status: signed by a developer certificate issued by Apple for distribution
 # Notarization: trusted by the Apple notary service
 ```
 
+The Windows file is `modelBridge-1.0.0-windows-702979ca.zip`, and its SHA-256 is:
+
+```
+a9dda83a2cf2c7c2c47d5b1252a7c0e0463d2987fe580ff7137217d97eb0a98c
+```
+
+In PowerShell, `Get-FileHash modelBridge-1.0.0-windows-702979ca.zip -Algorithm SHA256` prints the same value.
+
 **Requirements:**
 
-- A Mac with macOS 12 (Monterey) or later, Apple Silicon or Intel. macOS only; there is no Windows installer yet
+- A Mac with macOS 12 (Monterey) or later, Apple Silicon or Intel, or a PC with Windows 10 or 11 (64-bit)
 - Adobe Premiere Pro 2023 (23.0) or later (CEP 11)
-- About 300 MB of free disk space, an internet connection, and your Mac's administrator password to install
+- About 1 GB of free disk space while you install, and an internet connection. On a Mac, the administrator password; on Windows, none is needed
 
 ---
 

@@ -84,13 +84,13 @@ These carry reproduction requirements of their own, so they are named here rathe
 
 - **LAME (libmp3lame) 3.100** — LGPL-2.1-or-later. Linked into the macOS FFmpeg for MP3 encoding. Source: <https://lame.sourceforge.io/>. The exact source tarball's sha256 ships with the extension in `bin/ffmpeg-provenance.json`.
 
-The macOS FFmpeg is built from source rather than downloaded. modelBridge is macOS only for now, so it is the only build in the distributed package. The exact, complete set of libraries for the binary shipped is the `configuration` string recorded per binary in `bin/ffmpeg-provenance.json`, with the SHA-256 and how the binary was obtained. That file is the record for the binary actually shipped.
+The macOS FFmpeg is built from source rather than downloaded, and it is the only FFmpeg in the macOS installer. The exact, complete set of libraries for the binary shipped is the `configuration` string recorded per binary in `bin/ffmpeg-provenance.json`, with the SHA-256 and how the binary was obtained. That file is the record for the binary actually shipped.
 
 **The bundled macOS build cannot reach the network.** It is configured `--disable-everything` with an explicit allowlist and `--disable-network`, and only two protocols are compiled in: `file` and `pipe`.
 
 The claim is about that binary. Where the bundled binaries are absent the backend uses a system copy instead, which is someone else's build that modelBridge does not control and that has no entry in the provenance file. In every case ffmpeg is handed local file paths only and is never asked to open a URL.
 
-A Windows build is not distributed yet. When it is, its FFmpeg will be the released LGPL asset from <https://github.com/BtbN/FFmpeg-Builds>, which links 42 external libraries, LAME and TwoLAME among them, the rest under BSD, MIT and MPL terms. That is a downloaded build with network protocols present, and it will be listed in the same provenance file.
+The Windows package carries the released LGPL asset from <https://github.com/BtbN/FFmpeg-Builds>, which links 42 external libraries, LAME and TwoLAME among them, the rest under BSD, MIT and MPL terms. That is a downloaded build with network protocols present. It is listed in the same provenance file, and its licence text ships beside it as `bin/ffmpeg-LICENSE-win64.txt`.
 
 Because the binaries are separate executables and never linked into modelBridge's own code, any of them can be replaced: build FFmpeg from the recorded configure string, or delete the bundled copies and let the backend pick up a system FFmpeg.
 
