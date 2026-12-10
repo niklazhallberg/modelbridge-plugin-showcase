@@ -303,30 +303,30 @@ modelBridge 1.0.0 installs on a Mac from a signed, notarised installer and on Wi
 
 The download is free; generating needs an active trial or subscription. Installing or using modelBridge means accepting its [Terms and Conditions ↗](https://docs.modelbridge.app/legal/terms-and-conditions/).
 
-**Check the download before you run it.** The Mac installer is `modelBridge-1.0.0-mac-4ba9273f-0924ecef.pkg`, and its SHA-256 is:
+**Check the download before you run it.** The Mac installer is `modelBridge-1.0.0-mac-c4ef9c8b-6805ef9f.pkg`, and its SHA-256 is:
 
 ```
-0924ecef2b63c12aee7c85116a1f344d1a387f54ea52e45578198f6cfd16995c
+6805ef9f02e3d23082d94285a56c9aee181f244bce04aba7389e2ff39ea1c40f
 ```
 
 The eight characters before `.pkg` in the filename are the first eight of that hash. With the `.pkg` and the `.sha256` file from the release in the same folder:
 
 ```sh
-shasum -a 256 -c modelBridge-1.0.0-mac-4ba9273f-0924ecef.pkg.sha256
-# modelBridge-1.0.0-mac-4ba9273f-0924ecef.pkg: OK
+shasum -a 256 -c modelBridge-1.0.0-mac-c4ef9c8b-6805ef9f.pkg.sha256
+# modelBridge-1.0.0-mac-c4ef9c8b-6805ef9f.pkg: OK
 
-pkgutil --check-signature modelBridge-1.0.0-mac-4ba9273f-0924ecef.pkg
+pkgutil --check-signature modelBridge-1.0.0-mac-c4ef9c8b-6805ef9f.pkg
 # Status: signed by a developer certificate issued by Apple for distribution
 # Notarization: trusted by the Apple notary service
 ```
 
-The Windows file is `modelBridge-1.0.0-windows-4ba9273f.zip`, and its SHA-256 is:
+The Windows file is `modelBridge-1.0.0-windows-c4ef9c8b.zip`, and its SHA-256 is:
 
 ```
-818cffee4b4fec0856f30736098311d760dc61b5b1e48081adb973122dd4bc1f
+963991c03e4b7a2915a1f67923c608249f8456425ed67012c2d3c559ed7ea5dc
 ```
 
-In PowerShell, `Get-FileHash modelBridge-1.0.0-windows-4ba9273f.zip -Algorithm SHA256` prints the same value.
+In PowerShell, `Get-FileHash modelBridge-1.0.0-windows-c4ef9c8b.zip -Algorithm SHA256` prints the same value.
 
 **Requirements:**
 
